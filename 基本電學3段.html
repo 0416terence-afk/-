@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基本電學 第三次段考複習</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600;700&family=Bebas+Neue&display=swap');
+
+:root{
+  --bg:#f5f3ee;--ink:#1a1814;--ink2:#3a3630;--muted:#9a9488;
+  --rule:#dedad0;--card:#ffffff;--card2:#f9f7f2;
+  --ch9:#b83232;--ch10:#1a6040;--ch11:#1a4870;--ch12:#6b3080;
+  --gold:#c8900a;--teal:#0a7868;
+  --correct:#1a6040;--wrong:#b83232;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.7;}
+
+/* TOPBAR */
+.topbar{
+  background:var(--ink);
+  display:flex;align-items:stretch;
+  position:sticky;top:0;z-index:200;
+  overflow-x:auto;scrollbar-width:none;
+}
+.topbar::-webkit-scrollbar{display:none;}
+.logo{
+  padding:0 20px;
+  color:#fff;font-family:'Bebas Neue',sans-serif;
+  font-size:18px;letter-spacing:2px;
+  display:flex;align-items:center;
+  border-right:1px solid #333;
+  white-space:nowrap;
+  background:linear-gradient(135deg,#1a1814,#2a2420);
+}
+.nb{
+  padding:14px 16px;color:rgba(255,255,255,.45);
+  font-size:12px;cursor:pointer;border:none;
+  background:transparent;font-family:'Noto Sans TC',sans-serif;
+  border-bottom:3px solid transparent;margin-bottom:-1px;
+  white-space:nowrap;transition:all .15s;
+}
+.nb:hover{color:rgba(255,255,255,.8);}
+.nb.on{color:#fff;border-bottom-color:var(--gold);}
+.nb.hot{color:#ffcc44;}
+.nb.hot.on{border-bottom-color:#ffcc44;}
+
+.page{display:none;max-width:900px;margin:0 auto;padding:28px 20px 80px;}
+.page.on{display:block;}
+
+/* CHAPTER BADGE */
+.ch-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:4px;
+  font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:1px;
+  color:#fff;margin-bottom:20px;
+}
+
+/* SECTION */
+.sec{margin-bottom:28px;}
+.sec-title{
+  font-size:14px;font-weight:700;color:var(--ink);
+  margin-bottom:12px;padding:8px 0;
+  border-bottom:2px solid var(--rule);
+  display:flex;align-items:center;gap:8px;
+}
+.sec-title::before{content:'';width:3px;height:16px;border-radius:2px;display:block;}
+
+/* FORMULA CARD */
+.fcard{
+  background:var(--card);border:1px solid var(--rule);
+  border-radius:10px;margin-bottom:12px;overflow:hidden;
+}
+.fcard-h{padding:9px 14px;font-size:12px;font-weight:700;color:#fff;display:flex;align-items:center;gap:7px;}
+.fcard-b{padding:12px 14px;}
+
+.fbox{
+  background:var(--card2);border:1px solid var(--rule);
+  border-left:3px solid var(--gold);
+  border-radius:0 7px 7px 0;
+  padding:10px 14px;margin:8px 0;
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;color:#5a3800;line-height:2.1;
+}
+.fl{display:block;}
+.fl.hi{background:rgba(200,144,10,.08);border-radius:3px;padding:1px 7px;margin:2px -7px;color:#8a5500;font-weight:700;}
+.fl.key{background:rgba(184,50,50,.08);border-radius:3px;padding:1px 7px;margin:2px -7px;color:#8a1818;font-weight:700;}
+.fl.g{background:rgba(26,96,64,.08);border-radius:3px;padding:1px 7px;margin:2px -7px;color:#0a4828;font-weight:700;}
+
+.tip{background:#fffbf0;border:1px solid #e8d080;border-left:3px solid var(--gold);border-radius:0 7px 7px 0;padding:8px 12px;margin:8px 0;font-size:12px;color:#5a3800;}
+.note{background:#f0f6ff;border:1px solid #b8d0f8;border-left:3px solid var(--ch11);border-radius:0 7px 7px 0;padding:8px 12px;margin:8px 0;font-size:12px;color:#1a3a70;}
+.warn{background:#fff5f5;border:1px solid #f0c8c8;border-left:3px solid var(--ch9);border-radius:0 7px 7px 0;padding:8px 12px;margin:8px 0;font-size:12px;color:#5a1010;}
+
+/* TABLE */
+.nt{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0;border-radius:8px;overflow:hidden;}
+.nt th{background:var(--ink);color:#fff;padding:8px 12px;text-align:left;font-weight:500;font-size:11px;}
+.nt td{padding:7px 12px;border-bottom:1px solid var(--rule);font-family:'JetBrains Mono',monospace;font-size:11px;}
+.nt tr:last-child td{border-bottom:none;}
+.nt tr:nth-child(even) td{background:var(--card2);}
+.nt tr:hover td{background:#f0f4ff;}
+
+/* STEPS */
+.steps{margin:8px 0;}
+.step{display:flex;gap:9px;align-items:flex-start;margin-bottom:8px;}
+.sn{width:22px;height:22px;border-radius:50%;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.st{font-size:12px;font-family:'JetBrains Mono',monospace;line-height:1.75;color:var(--ink2);}
+
+/* EXAMPLE */
+.ex{background:#f8f6f0;border:1px solid var(--rule);border-radius:8px;padding:12px 14px;margin:10px 0;}
+.extitle{font-size:11px;font-weight:700;color:var(--teal);margin-bottom:8px;letter-spacing:.5px;}
+.el{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#2a4a3a;line-height:2;display:block;}
+.el.q{color:#1a3a6a;}
+.el.a{color:#0a5030;font-weight:700;}
+
+/* G2 */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0;}
+@media(max-width:560px){.g2{grid-template-columns:1fr;}}
+
+/* SVG WRAP */
+.svgw{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;margin:10px 0;text-align:center;}
+.svgw p{font-size:10px;color:var(--muted);margin-top:6px;}
+
+/* PRACTICE */
+.pc{background:var(--card);border:1px solid var(--rule);border-radius:12px;margin-bottom:14px;overflow:hidden;}
+.pch{padding:11px 16px;display:flex;align-items:center;gap:8px;cursor:pointer;}
+.pch:hover{background:var(--card2);}
+.pcb{display:none;padding:16px;border-top:1px solid var(--rule);}
+.pcb.open{display:block;}
+.given{background:var(--card2);border-left:3px solid var(--ch11);border-radius:0 7px 7px 0;padding:9px 12px;margin-bottom:12px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#1a3a6a;line-height:2;}
+.qrow{margin-bottom:8px;}
+.qlbl{font-size:11px;color:var(--muted);margin-bottom:4px;font-family:'JetBrains Mono',monospace;}
+.qwrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+input[type=text]{background:var(--card2);border:1.5px solid var(--rule);border-radius:7px;color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:12px;padding:7px 10px;width:180px;outline:none;transition:border-color .2s;}
+input[type=text]:focus{border-color:var(--ch11);}
+input.ok{border-color:var(--correct);background:#e8f8ee;color:var(--correct);}
+input.no{border-color:var(--wrong);background:#fde8e8;color:var(--wrong);}
+.qic{font-size:15px;min-width:20px;}
+.qh{font-size:11px;font-family:'JetBrains Mono',monospace;padding:4px 9px;border-radius:5px;margin-top:3px;display:none;}
+.qh.ok{display:block;background:#e8f8ee;color:var(--correct);}
+.qh.no{display:block;background:#fde8e8;color:var(--wrong);}
+.solbox{background:var(--card2);border:1px solid var(--rule);border-left:3px solid var(--ch12);border-radius:0 8px 8px 0;padding:12px 14px;margin-top:10px;display:none;}
+.solbox.open{display:block;}
+.solt{font-size:11px;font-weight:700;color:var(--ch12);margin-bottom:10px;}
+.sols{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;}
+.soln{width:18px;height:18px;border-radius:50%;background:var(--ch12);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.soltx{font-family:'JetBrains Mono',monospace;font-size:11px;color:#3a2860;line-height:1.8;}
+.soltx.a{color:var(--correct);font-weight:700;}
+.brow{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;}
+button{padding:8px 14px;border-radius:7px;border:none;cursor:pointer;font-family:'Noto Sans TC',sans-serif;font-size:12px;font-weight:600;transition:all .15s;}
+.bck{background:var(--ink);color:#fff;}.bck:hover{background:#333;}
+.bsl{background:#f0eaf8;color:var(--ch12);border:1px solid #d8c8f0;}
+.bsh{background:var(--card2);color:var(--muted);border:1px solid var(--rule);}
+.brs{background:transparent;color:var(--muted);border:1px solid var(--rule);}
+
+.sc{text-align:right;font-size:12px;color:var(--muted);margin-bottom:16px;}
+.sc b{color:var(--correct);font-size:16px;}
+
+/* HOT BADGE */
+.hot-badge{
+  display:inline-block;background:#ff4444;color:#fff;
+  font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px;
+  margin-left:6px;vertical-align:middle;
+  animation:pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.6;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">⚡ 段考複習</div>
+  <button class="nb on" onclick="go('p0',this)">考前必看</button>
+  <button class="nb" onclick="go('p9',this)">第9章</button>
+  <button class="nb" onclick="go('p10',this)">第10章</button>
+  <button class="nb hot" onclick="go('p11',this)">第11章🔥</button>
+  <button class="nb hot" onclick="go('p12',this)">第12章🔥</button>
+  <button class="nb" onclick="go('pex',this)">練習題</button>
+</div>
+
+<!-- ===== 考前必看 ===== -->
+<div class="page on" id="p0">
+  <div class="ch-badge" style="background:var(--ink)">📋 考前必看</div>
+
+  <div class="fcard">
+    <div class="fcard-h" style="background:var(--ink)">這次段考重點分布</div>
+    <div class="fcard-b">
+      <table class="nt">
+        <tr><th>章節</th><th>內容</th><th>重要度</th><th>必背公式</th></tr>
+        <tr><td style="color:var(--ch9)">第9章</td><td>串並聯電路</td><td>★★☆</td><td>Z̄、Ȳ</td></tr>
+        <tr><td style="color:var(--ch10)">第10章</td><td>交流功率</td><td>★★☆</td><td>P=VIcosθ，PF改善</td></tr>
+        <tr><td style="color:var(--ch11);font-weight:700">第11章 🔥</td><td>諧振電路</td><td>★★★</td><td>f₀、Qf、BW</td></tr>
+        <tr><td style="color:var(--ch12);font-weight:700">第12章 🔥</td><td>交流電源</td><td>★★★</td><td>Y接△接公式</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="fcard">
+    <div class="fcard-h" style="background:var(--ch11)">第11章 最重要三個公式 <span class="hot-badge">必考</span></div>
+    <div class="fcard-b">
+      <div class="fbox">
+        <span class="fl hi">諧振頻率：f₀ = 1/(2π√LC)</span>
+        <span class="fl hi">品質因數（串聯）：Qf = XL/R</span>
+        <span class="fl hi">品質因數（並聯）：Qf = R/XL　←串聯相反！</span>
+        <span class="fl hi">頻帶寬度：BW = f₀/Qf</span>
+        <span class="fl hi">截止頻率：f1=f₀-BW/2，f2=f₀+BW/2</span>
+      </div>
+      <div class="warn">⚠️ 串聯Qf=XL/R，並聯Qf=R/XL，分子分母相反，最容易錯！</div>
+    </div>
+  </div>
+
+  <div class="fcard">
+    <div class="fcard-h" style="background:var(--ch12)">第12章 最重要四個公式 <span class="hot-badge">必考</span></div>
+    <div class="fcard-b">
+      <div class="fbox">
+        <span class="fl hi">Y接：VL=√3·VP，IL=IP</span>
+        <span class="fl hi">△接：VL=VP，IL=√3·IP</span>
+        <span class="fl hi">三相功率：P=√3·VL·IL·cosθ = 3·VP·IP·cosθ = 3I²R</span>
+        <span class="fl hi">三相視在功率：S=√3·VL·IL = 3·VP·IP</span>
+      </div>
+      <div class="warn">⚠️ Y接電壓大√3倍，△接電流大√3倍，千萬別搞反！</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 第9章 ===== -->
+<div class="page" id="p9">
+  <div class="ch-badge" style="background:var(--ch9)">CH9 基本交流電路</div>
+  <div class="sec">
+    <div class="sec-title" style="--c:var(--ch9)"><span style="width:3px;height:16px;background:var(--ch9);border-radius:2px;display:block;"></span>串並聯速查</div>
+    <table class="nt">
+      <tr><th>電路</th><th>阻抗/導納</th><th>θ</th><th>性質</th></tr>
+      <tr><td>純R</td><td>R∠0°</td><td>0°</td><td>同相</td></tr>
+      <tr><td>純C</td><td>Xc∠-90°</td><td>-90°</td><td>I超前V</td></tr>
+      <tr><td>純L</td><td>XL∠+90°</td><td>+90°</td><td>V超前I</td></tr>
+      <tr><td>RC串</td><td>R-jXc</td><td>0~-90°</td><td>電容性</td></tr>
+      <tr><td>RL串</td><td>R+jXL</td><td>0~+90°</td><td>電感性</td></tr>
+      <tr><td>RLC串</td><td>R+j(XL-Xc)</td><td>±</td><td>視XL、Xc</td></tr>
+      <tr><td>RC並</td><td>G-jBc→Ȳ</td><td>0~+90°</td><td>電容性</td></tr>
+      <tr><td>RL並</td><td>G-jBL→Ȳ</td><td>0~-90°</td><td>電感性</td></tr>
+      <tr><td>RLC並</td><td>G+j(Bc-BL)</td><td>±</td><td>視Bc、BL</td></tr>
+    </table>
+    <div class="fbox">
+      <span class="fl hi">串轉並：Rp=|Z|²/Rs，Xp=|Z|²/Xs</span>
+      <span class="fl hi">並轉串：Z̄p=Rp×jXp/(Rp+jXp)→轉直角式</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 第10章 ===== -->
+<div class="page" id="p10">
+  <div class="ch-badge" style="background:var(--ch10)">CH10 交流電功率</div>
+  <div class="sec">
+    <div class="sec-title"><span style="width:3px;height:16px;background:var(--ch10);border-radius:2px;display:block;"></span>功率公式速查</div>
+    <div class="fbox">
+      <span class="fl hi">P=VIcosθ=I²R　（W，只有R消耗）</span>
+      <span class="fl hi">Q=VIsinθ=I²X　（VAR，L正C負）</span>
+      <span class="fl hi">S=VI=I²|Z|=√(P²+Q²)　（VA）</span>
+      <span class="fl hi">PF=cosθ=P/S</span>
+      <span class="fl key">fp=2f　（瞬間功率頻率是電源2倍！）</span>
+    </div>
+    <div class="fbox">
+      <span class="fl hi">PF改善：Qc=P(tanθ1-tanθ2)，C=Qc/(ωV²)</span>
+    </div>
+    <table class="nt">
+      <tr><th>PF</th><th>θ</th><th>tanθ</th></tr>
+      <tr><td>1.0</td><td>0°</td><td>0</td></tr>
+      <tr><td>0.866</td><td>30°</td><td>0.577</td></tr>
+      <tr><td>0.8</td><td>37°</td><td>0.75</td></tr>
+      <tr><td>0.707</td><td>45°</td><td>1</td></tr>
+      <tr><td>0.6</td><td>53°</td><td>1.333</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===== 第11章 ===== -->
+<div class="page" id="p11">
+  <div class="ch-badge" style="background:var(--ch11)">CH11 諧振電路 🔥</div>
+
+  <div class="sec">
+    <div class="sec-title"><span style="width:3px;height:16px;background:var(--ch11);border-radius:2px;display:block;"></span>諧振基本概念</div>
+    <div class="note">諧振 = XL=Xc 的那個頻率，電路呈純電阻性，PF=1</div>
+    <div class="fbox">
+      <span class="fl hi">諧振頻率：f₀ = 1/(2π√LC)　←只有L和C，沒有R！</span>
+      <span class="fl">諧振角頻率：ω₀ = 1/√LC</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><span style="width:3px;height:16px;background:var(--ch11);border-radius:2px;display:block;"></span>串聯諧振 vs 並聯諧振</div>
+    <table class="nt">
+      <tr><th>項目</th><th style="color:#ffcc44">串聯諧振</th><th style="color:#88ccff">並聯諧振</th></tr>
+      <tr><td>諧振條件</td><td>XL=Xc</td><td>BL=Bc</td></tr>
+      <tr><td>阻抗</td><td>Z=R（最小）</td><td>Z=1/G（最大）</td></tr>
+      <tr><td>電流</td><td>I=V/R（最大）</td><td>I=VG（最小）</td></tr>
+      <tr><td>PF</td><td>1</td><td>1</td></tr>
+      <tr><td>Qf公式</td><td style="color:#e74c3c">XL/R</td><td style="color:#e74c3c">R/XL（相反！）</td></tr>
+      <tr><td>BW公式</td><td>R/(2πL)</td><td>1/(2πRC)</td></tr>
+      <tr><td>元件電壓/電流</td><td>VL=Vc=Qf×V</td><td>IL=IC=Qf×I</td></tr>
+    </table>
+    <div class="warn">⚠️ Qf公式：串聯=XL/R（X除R），並聯=R/XL（R除X），順序相反！</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><span style="width:3px;height:16px;background:var(--ch11);border-radius:2px;display:block;"></span>完整公式</div>
+    <div class="g2">
+      <div class="fcard">
+        <div class="fcard-h" style="background:#1a3060">串聯諧振公式</div>
+        <div class="fcard-b">
+          <div class="fbox">
+            <span class="fl hi">f₀=1/(2π√LC)</span>
+            <span class="fl hi">Qf=XL/R=Xc/R=(1/R)√(L/C)</span>
+            <span class="fl hi">BW=f₀/Qf=R/(2πL)</span>
+            <span class="fl">f1=f₀-BW/2</span>
+            <span class="fl">f2=f₀+BW/2</span>
+            <span class="fl hi">VL=Vc=Qf×V</span>
+            <span class="fl">Z₀=R（最小），I₀=V/R（最大）</span>
+          </div>
+        </div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-h" style="background:#1a4060">並聯諧振公式</div>
+        <div class="fcard-b">
+          <div class="fbox">
+            <span class="fl hi">f₀=1/(2π√LC)</span>
+            <span class="fl hi">Qf=R/XL=R/Xc=R√(C/L)</span>
+            <span class="fl hi">BW=f₀/Qf=1/(2πRC)</span>
+            <span class="fl">f1=f₀-BW/2</span>
+            <span class="fl">f2=f₀+BW/2</span>
+            <span class="fl hi">IL=IC=Qf×I</span>
+            <span class="fl">Y₀=G（最小），Z₀=1/G（最大）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><span style="width:3px;height:16px;background:var(--ch11);border-radius:2px;display:block;"></span>11-3 串並聯諧振（電感有內阻）</div>
+    <div class="note">實際電感有內阻RL，需要先把串聯電感轉成等效並聯</div>
+    <div class="fbox">
+      <span class="fl hi">RLP = (RL²+XL²)/RL　（等效並聯電阻）</span>
+      <span class="fl hi">XLP = (RL²+XL²)/XL　（等效並聯電抗）</span>
+      <span class="fl hi">Qf = XL/RL = ω₀L/RL</span>
+      <span class="fl hi">Z₀ = RLP = RL(1+Qf²)</span>
+      <span class="fl">f₀ ≈ 1/(2π√LC)　（Qf≥10時近似）</span>
+    </div>
+    <div class="tip">這就是第9章的「串轉並」公式！RLP=|Z|²/RL，XLP=|Z|²/XL</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><span style="width:3px;height:16px;background:var(--ch11);border-radius:2px;display:block;"></span>解題步驟</div>
+    <div class="steps">
+      <div class="step"><div class="sn" style="background:var(--ch11)">1</div><div class="st">算f₀=1/(2π√LC)</div></div>
+      <div class="step"><div class="sn" style="background:var(--ch11)">2</div><div class="st">算諧振時XL=2πf₀L（或ω₀L）</div></div>
+      <div class="step"><div class="sn" style="background:var(--ch11)">3</div><div class="st">算Qf（串：XL/R；並：R/XL）</div></div>
+      <div class="step"><div class="sn" style="background:var(--ch11)">4</div><div class="st">算BW=f₀/Qf</div></div>
+      <div class="step"><div class="sn" style="background:var(--ch11)">5</div><div class="st">算f1=f₀-BW/2，f2=f₀+BW/2</div></div>
+      <div class="step"><div class="sn" style="background:var(--ch11)">6</div><div class="st">串聯：VL=Vc=Qf×V；並聯：IL=IC=Qf×I</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><span style="width:3px;height:16px;background:var(--ch11);border-radius:2px;display:block;"></span>完整例題</div>
+    <div class="ex">
+      <div class="extitle">RLC串聯諧振：L=10mH，C=10μF，R=10Ω，V=10V</div>
+      <span class="el q">① f₀=1/(2π√(0.01×10×10⁻⁶))=1/(2π×3.16×10⁻⁴)≈503Hz</span>
+      <span class="el q">② XL=2π×503×0.01≈31.6Ω</span>
+      <span class="el a">③ Qf=XL/R=31.6/10=3.16</span>
+      <span class="el a">④ BW=f₀/Qf=503/3.16≈159Hz</span>
+      <span class="el a">⑤ f1=503-79.5=423.5Hz，f2=503+79.5=582.5Hz</span>
+      <span class="el a">⑥ VL=Vc=Qf×V=3.16×10=31.6V（比電源大！）</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 第12章 ===== -->
+<div class="page" id="p12">
+  <div class="ch-badge" style="background:var(--ch12)">CH12 交流電源 🔥</div>
+
+  <div class="sec">
+    <div class="sec-title"><span style="width:3px;height:16px;background:var(--ch12);border-radius:2px;display:block;"></span>12-1 單相電源</div>
+    <table class="nt">
+      <tr><th>比較</th><th>單相二線（1φ2W）</th><th>單相三線（1φ3W）</th></tr>
+      <tr><td>電壓</td><td>110V</td><td>110V 和 220V</td></tr>
+      <tr><td>線路損失</td><td>基準</td><td>四分之一</td></tr>
+      <tr><td>中性線電流</td><td>—</td><td>平衡→0，不平衡→有電流</td></tr>
+    </table>
+    <div class="warn">⚠️ 1φ3W中性線不得設過電流斷路器！斷路後電壓會不平衡！</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><span style="width:3px;height:16px;background:var(--ch12);border-radius:2px;display:block;"></span>12-2 三相電源</div>
+    <div class="fbox">
+      <span class="fl hi">正相序：ABC（或BCA、CAB）</span>
+      <span class="fl hi">逆相序：ACB（或CBA、BAC）</span>
+      <span class="fl">三相電壓：eAA'=Vmsin(ωt)</span>
+      <span class="fl">　　　　　eBB'=Vmsin(ωt-120°)</span>
+      <span class="fl">　　　　　eCC'=Vmsin(ωt-240°)=Vmsin(ωt+120°)</span>
+      <span class="fl hi">三相電壓相量和=0：ĒAA'+ĒBB'+ĒCC'=0</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><span style="width:3px;height:16px;background:var(--ch12);border-radius:2px;display:block;"></span>12-3 Y接 vs △接（最重要！）</div>
+
+    <div class="svgw">
+      <svg viewBox="0 0 620 200" width="100%" style="max-width:620px">
+        <!-- Y接 -->
+        <text font-family="'Bebas Neue',sans-serif" font-size="16" x="140" y="22" text-anchor="middle" fill="#6b3080" letter-spacing="1">Y 接</text>
+        <!-- Y形狀 -->
+        <line x1="140" y1="50" x2="140" y2="110" stroke="#6b3080" stroke-width="2.5"/>
+        <line x1="140" y1="110" x2="90" y2="175" stroke="#6b3080" stroke-width="2.5"/>
+        <line x1="140" y1="110" x2="190" y2="175" stroke="#6b3080" stroke-width="2.5"/>
+        <line x1="140" y1="110" x2="140" y2="175" stroke="#6b3080" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <!-- 標籤 -->
+        <text font-family="monospace" font-size="11" x="140" y="44" text-anchor="middle" fill="#6b3080">A</text>
+        <text font-family="monospace" font-size="11" x="82" y="184" fill="#6b3080">B</text>
+        <text font-family="monospace" font-size="11" x="192" y="184" fill="#6b3080">C</text>
+        <text font-family="monospace" font-size="11" x="148" y="180" fill="#888">N（中性點）</text>
+        <!-- 公式 -->
+        <rect x="10" y="60" width="65" height="55" rx="6" fill="#f0eaf8" stroke="#d0c0e8"/>
+        <text font-family="monospace" font-size="11" font-weight="bold" x="42" y="78" text-anchor="middle" fill="#6b3080">VL=√3VP</text>
+        <text font-family="monospace" font-size="11" font-weight="bold" x="42" y="98" text-anchor="middle" fill="#6b3080">IL=IP</text>
+        <text font-family="sans-serif" font-size="9" x="42" y="110" text-anchor="middle" fill="#888">線=√3相</text>
+
+        <!-- 分隔 -->
+        <line x1="310" y1="10" x2="310" y2="195" stroke="#ddd" stroke-width="1" stroke-dasharray="4,3"/>
+
+        <!-- △接 -->
+        <text font-family="'Bebas Neue',sans-serif" font-size="16" x="470" y="22" text-anchor="middle" fill="#1a4870" letter-spacing="1">△ 接</text>
+        <!-- △形狀 -->
+        <polygon points="470,50 380,175 560,175" fill="none" stroke="#1a4870" stroke-width="2.5"/>
+        <!-- 標籤 -->
+        <text font-family="monospace" font-size="11" x="470" y="44" text-anchor="middle" fill="#1a4870">A</text>
+        <text font-family="monospace" font-size="11" x="368" y="184" fill="#1a4870">B</text>
+        <text font-family="monospace" font-size="11" x="562" y="184" fill="#1a4870">C</text>
+        <!-- 公式 -->
+        <rect x="538" y="60" width="68" height="55" rx="6" fill="#e8f0f8" stroke="#b8d0e8"/>
+        <text font-family="monospace" font-size="11" font-weight="bold" x="572" y="78" text-anchor="middle" fill="#1a4870">VL=VP</text>
+        <text font-family="monospace" font-size="11" font-weight="bold" x="572" y="98" text-anchor="middle" fill="#1a4870">IL=√3IP</text>
+        <text font-family="sans-serif" font-size="9" x="572" y="110" text-anchor="middle" fill="#888">電流=√3相</text>
+      </svg>
+      <p>Y接：電壓放大√3倍　△接：電流放大√3倍</p>
+    </div>
+
+    <table class="nt">
+      <tr><th>項目</th><th style="color:#c8a0e8">Y 接</th><th style="color:#80b8e8">△ 接</th></tr>
+      <tr><td>線電壓VL與相電壓VP</td><td>VL=√3·VP</td><td>VL=VP</td></tr>
+      <tr><td>線電流IL與相電流IP</td><td>IL=IP</td><td>IL=√3·IP</td></tr>
+      <tr><td>相角</td><td>VL超前VP 30°</td><td>IL落後IP 30°</td></tr>
+    </table>
+    <div class="warn">⚠️ Y接：電壓大√3；△接：電流大√3。記混就全錯！</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><span style="width:3px;height:16px;background:var(--ch12);border-radius:2px;display:block;"></span>三相功率公式（最常考！）</div>
+    <div class="fbox">
+      <span class="fl hi">P = √3·VL·IL·cosθ = 3·VP·IP·cosθ = 3·IP²·R</span>
+      <span class="fl hi">Q = √3·VL·IL·sinθ = 3·VP·IP·sinθ = 3·IP²·X</span>
+      <span class="fl hi">S = √3·VL·IL = 3·VP·IP = 3·IP²·Z</span>
+      <span class="fl hi">PF = cosθ = P/S = R/Z</span>
+    </div>
+    <div class="tip">口訣：三相功率 = 單相功率 × 3！（3VP·IP = 3倍單相）</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><span style="width:3px;height:16px;background:var(--ch12);border-radius:2px;display:block;"></span>完整例題：Y接三相電路</div>
+    <div class="ex">
+      <div class="extitle">三相Y接，VL=380V，每相負載Z=R+jX=8+j6Ω，求P、Q、S、PF</div>
+      <span class="el q">① VP=VL/√3=380/1.732=220V，IP=IL（Y接）</span>
+      <span class="el q">② |Z|=√(8²+6²)=10Ω，θ=tan⁻¹(6/8)=37°</span>
+      <span class="el a">③ IP=VP/|Z|=220/10=22A=IL</span>
+      <span class="el a">④ P=3IP²R=3×484×8=11616W≈11.6kW</span>
+      <span class="el a">⑤ Q=3IP²X=3×484×6=8712VAR≈8.7kVAR</span>
+      <span class="el a">⑥ S=3IP²Z=3×484×10=14520VA≈14.5kVA</span>
+      <span class="el a">⑦ PF=cos37°=0.8，落後</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><span style="width:3px;height:16px;background:var(--ch12);border-radius:2px;display:block;"></span>完整例題：△接三相電路</div>
+    <div class="ex">
+      <div class="extitle">三相△接，VL=220V，每相負載Z=6+j8Ω，求IP、IL、P</div>
+      <span class="el q">① VL=VP=220V（△接電壓相同）</span>
+      <span class="el q">② |Z|=√(6²+8²)=10Ω，θ=53°</span>
+      <span class="el a">③ IP=VP/|Z|=220/10=22A</span>
+      <span class="el a">④ IL=√3·IP=1.732×22=38.1A</span>
+      <span class="el a">⑤ P=3IP²R=3×484×6=8712W≈8.7kW</span>
+      <span class="el a">⑥ PF=cos53°=0.6，落後</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 練習題 ===== -->
+<div class="page" id="pex">
+  <div class="ch-badge" style="background:var(--ink)">✏️ 練習題</div>
+  <div class="sc">答對：<b id="sc">0</b> / <span id="tot">0</span></div>
+
+  <!-- P1：第11章串聯諧振 -->
+  <div class="pc">
+    <div class="pch" onclick="tog(this)" style="background:#e8f0ff">
+      <span style="color:var(--ch11);font-weight:700">P1</span>
+      <span style="margin-left:8px;color:var(--ink)">RLC串聯諧振完整計算</span>
+      <span class="hot-badge">11章</span>
+      <span style="margin-left:auto;color:var(--muted)">▾</span>
+    </div>
+    <div class="pcb">
+      <div class="given">RLC串聯：L=5mH，C=20μF，R=5Ω，V=100V<br>求：f₀、XL（諧振時）、Qf、BW、f1、f2、VL₀</div>
+      <div class="qrow"><div class="qlbl">① f₀ = 1/(2π√LC) =</div><div class="qwrap"><input type="text" id="i0_0" placeholder="Hz"><span class="qic" id="ic0_0"></span></div><div class="qh" id="ht0_0"></div></div>
+      <div class="qrow"><div class="qlbl">② XL（諧振時）=</div><div class="qwrap"><input type="text" id="i0_1" placeholder="Ω"><span class="qic" id="ic0_1"></span></div><div class="qh" id="ht0_1"></div></div>
+      <div class="qrow"><div class="qlbl">③ Qf = XL/R =</div><div class="qwrap"><input type="text" id="i0_2"><span class="qic" id="ic0_2"></span></div><div class="qh" id="ht0_2"></div></div>
+      <div class="qrow"><div class="qlbl">④ BW = f₀/Qf =</div><div class="qwrap"><input type="text" id="i0_3" placeholder="Hz"><span class="qic" id="ic0_3"></span></div><div class="qh" id="ht0_3"></div></div>
+      <div class="qrow"><div class="qlbl">⑤ f1 = f₀-BW/2 =</div><div class="qwrap"><input type="text" id="i0_4" placeholder="Hz"><span class="qic" id="ic0_4"></span></div><div class="qh" id="ht0_4"></div></div>
+      <div class="qrow"><div class="qlbl">⑥ f2 = f₀+BW/2 =</div><div class="qwrap"><input type="text" id="i0_5" placeholder="Hz"><span class="qic" id="ic0_5"></span></div><div class="qh" id="ht0_5"></div></div>
+      <div class="qrow"><div class="qlbl">⑦ VL₀ = Qf×V =</div><div class="qwrap"><input type="text" id="i0_6" placeholder="V"><span class="qic" id="ic0_6"></span></div><div class="qh" id="ht0_6"></div></div>
+      <div class="brow">
+        <button class="bck" onclick="check(0)">✓ 批改</button>
+        <button class="bsl" onclick="togSol(0)">📋 詳解</button>
+        <button class="bsh" onclick="showA(0)">👁 答案</button>
+        <button class="brs" onclick="rst(0)">↺</button>
+      </div>
+      <div class="solbox" id="sol0">
+        <div class="solt">完整解答</div>
+        <div class="sols"><div class="soln">1</div><div class="soltx a">f₀=1/(2π√(0.005×20×10⁻⁶))=1/(2π×3.16×10⁻⁴)≈504Hz</div></div>
+        <div class="sols"><div class="soln">2</div><div class="soltx a">XL=2π×504×0.005≈15.83Ω</div></div>
+        <div class="sols"><div class="soln">3</div><div class="soltx a">Qf=15.83/5≈3.17</div></div>
+        <div class="sols"><div class="soln">4</div><div class="soltx a">BW=504/3.17≈159Hz</div></div>
+        <div class="sols"><div class="soln">5</div><div class="soltx a">f1=504-79.5=424.5Hz</div></div>
+        <div class="sols"><div class="soln">6</div><div class="soltx a">f2=504+79.5=583.5Hz</div></div>
+        <div class="sols"><div class="soln">7</div><div class="soltx a">VL₀=3.17×100=317V（比電源大！）</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- P2：第11章並聯諧振 -->
+  <div class="pc">
+    <div class="pch" onclick="tog(this)" style="background:#e8f0ff">
+      <span style="color:var(--ch11);font-weight:700">P2</span>
+      <span style="margin-left:8px;color:var(--ink)">RLC並聯諧振完整計算</span>
+      <span class="hot-badge">11章</span>
+      <span style="margin-left:auto;color:var(--muted)">▾</span>
+    </div>
+    <div class="pcb">
+      <div class="given">RLC並聯：L=10mH，C=10μF，R=1000Ω，I=1A<br>求：f₀、Qf、BW、IL₀</div>
+      <div class="qrow"><div class="qlbl">① f₀ =</div><div class="qwrap"><input type="text" id="i1_0" placeholder="Hz"><span class="qic" id="ic1_0"></span></div><div class="qh" id="ht1_0"></div></div>
+      <div class="qrow"><div class="qlbl">② XL（諧振時）=</div><div class="qwrap"><input type="text" id="i1_1" placeholder="Ω"><span class="qic" id="ic1_1"></span></div><div class="qh" id="ht1_1"></div></div>
+      <div class="qrow"><div class="qlbl">③ Qf = R/XL =（並聯！）</div><div class="qwrap"><input type="text" id="i1_2"><span class="qic" id="ic1_2"></span></div><div class="qh" id="ht1_2"></div></div>
+      <div class="qrow"><div class="qlbl">④ BW = f₀/Qf =</div><div class="qwrap"><input type="text" id="i1_3" placeholder="Hz"><span class="qic" id="ic1_3"></span></div><div class="qh" id="ht1_3"></div></div>
+      <div class="qrow"><div class="qlbl">⑤ IL₀ = Qf×I =</div><div class="qwrap"><input type="text" id="i1_4" placeholder="A"><span class="qic" id="ic1_4"></span></div><div class="qh" id="ht1_4"></div></div>
+      <div class="brow">
+        <button class="bck" onclick="check(1)">✓ 批改</button>
+        <button class="bsl" onclick="togSol(1)">📋 詳解</button>
+        <button class="bsh" onclick="showA(1)">👁 答案</button>
+        <button class="brs" onclick="rst(1)">↺</button>
+      </div>
+      <div class="solbox" id="sol1">
+        <div class="solt">完整解答</div>
+        <div class="sols"><div class="soln">1</div><div class="soltx a">f₀=1/(2π√(0.01×10⁻⁵))=1/(2π×3.16×10⁻⁴)≈503Hz</div></div>
+        <div class="sols"><div class="soln">2</div><div class="soltx a">XL=2π×503×0.01≈31.6Ω</div></div>
+        <div class="sols"><div class="soln">3</div><div class="soltx a">Qf=R/XL=1000/31.6≈31.6（並聯用R/XL！）</div></div>
+        <div class="sols"><div class="soln">4</div><div class="soltx a">BW=503/31.6≈15.9Hz（BW很窄，選頻很精準）</div></div>
+        <div class="sols"><div class="soln">5</div><div class="soltx a">IL₀=Qf×I=31.6×1=31.6A（支路電流是總電流31.6倍！）</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- P3：第12章Y接 -->
+  <div class="pc">
+    <div class="pch" onclick="tog(this)" style="background:#f8f0ff">
+      <span style="color:var(--ch12);font-weight:700">P3</span>
+      <span style="margin-left:8px;color:var(--ink)">三相Y接完整計算</span>
+      <span class="hot-badge">12章</span>
+      <span style="margin-left:auto;color:var(--muted)">▾</span>
+    </div>
+    <div class="pcb">
+      <div class="given">三相Y接平衡電路，VL=380V，每相Z=8+j6Ω<br>求：VP、|Z|、IP、IL、P、Q、S、PF</div>
+      <div class="qrow"><div class="qlbl">① VP = VL/√3 =</div><div class="qwrap"><input type="text" id="i2_0" placeholder="V"><span class="qic" id="ic2_0"></span></div><div class="qh" id="ht2_0"></div></div>
+      <div class="qrow"><div class="qlbl">② |Z| = √(8²+6²) =</div><div class="qwrap"><input type="text" id="i2_1" placeholder="Ω"><span class="qic" id="ic2_1"></span></div><div class="qh" id="ht2_1"></div></div>
+      <div class="qrow"><div class="qlbl">③ IP = VP/|Z| =</div><div class="qwrap"><input type="text" id="i2_2" placeholder="A"><span class="qic" id="ic2_2"></span></div><div class="qh" id="ht2_2"></div></div>
+      <div class="qrow"><div class="qlbl">④ IL =（Y接IL=?）</div><div class="qwrap"><input type="text" id="i2_3" placeholder="A"><span class="qic" id="ic2_3"></span></div><div class="qh" id="ht2_3"></div></div>
+      <div class="qrow"><div class="qlbl">⑤ P = 3IP²R =</div><div class="qwrap"><input type="text" id="i2_4" placeholder="W"><span class="qic" id="ic2_4"></span></div><div class="qh" id="ht2_4"></div></div>
+      <div class="qrow"><div class="qlbl">⑥ S = 3IP²|Z| =</div><div class="qwrap"><input type="text" id="i2_5" placeholder="VA"><span class="qic" id="ic2_5"></span></div><div class="qh" id="ht2_5"></div></div>
+      <div class="qrow"><div class="qlbl">⑦ PF =</div><div class="qwrap"><input type="text" id="i2_6" placeholder="0.x，落後/超前"><span class="qic" id="ic2_6"></span></div><div class="qh" id="ht2_6"></div></div>
+      <div class="brow">
+        <button class="bck" onclick="check(2)">✓ 批改</button>
+        <button class="bsl" onclick="togSol(2)">📋 詳解</button>
+        <button class="bsh" onclick="showA(2)">👁 答案</button>
+        <button class="brs" onclick="rst(2)">↺</button>
+      </div>
+      <div class="solbox" id="sol2">
+        <div class="solt">完整解答</div>
+        <div class="sols"><div class="soln">1</div><div class="soltx a">VP=380/√3=380/1.732≈220V</div></div>
+        <div class="sols"><div class="soln">2</div><div class="soltx a">|Z|=√(64+36)=10Ω（6-8-10，3-4-5的2倍）</div></div>
+        <div class="sols"><div class="soln">3</div><div class="soltx a">IP=220/10=22A</div></div>
+        <div class="sols"><div class="soln">4</div><div class="soltx a">IL=IP=22A（Y接線電流=相電流）</div></div>
+        <div class="sols"><div class="soln">5</div><div class="soltx a">P=3×22²×8=3×484×8=11616W≈11.6kW</div></div>
+        <div class="sols"><div class="soln">6</div><div class="soltx a">S=3×484×10=14520VA≈14.5kVA</div></div>
+        <div class="sols"><div class="soln">7</div><div class="soltx a">PF=R/|Z|=8/10=0.8，落後</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- P4：第12章△接 -->
+  <div class="pc">
+    <div class="pch" onclick="tog(this)" style="background:#f8f0ff">
+      <span style="color:var(--ch12);font-weight:700">P4</span>
+      <span style="margin-left:8px;color:var(--ink)">三相△接完整計算</span>
+      <span class="hot-badge">12章</span>
+      <span style="margin-left:auto;color:var(--muted)">▾</span>
+    </div>
+    <div class="pcb">
+      <div class="given">三相△接平衡電路，VL=220V，每相Z=6+j8Ω<br>求：VP、IP、IL、P、S、PF</div>
+      <div class="qrow"><div class="qlbl">① VP =（△接VP=?）</div><div class="qwrap"><input type="text" id="i3_0" placeholder="V"><span class="qic" id="ic3_0"></span></div><div class="qh" id="ht3_0"></div></div>
+      <div class="qrow"><div class="qlbl">② |Z| =</div><div class="qwrap"><input type="text" id="i3_1" placeholder="Ω"><span class="qic" id="ic3_1"></span></div><div class="qh" id="ht3_1"></div></div>
+      <div class="qrow"><div class="qlbl">③ IP = VP/|Z| =</div><div class="qwrap"><input type="text" id="i3_2" placeholder="A"><span class="qic" id="ic3_2"></span></div><div class="qh" id="ht3_2"></div></div>
+      <div class="qrow"><div class="qlbl">④ IL = √3×IP =（△接！）</div><div class="qwrap"><input type="text" id="i3_3" placeholder="A"><span class="qic" id="ic3_3"></span></div><div class="qh" id="ht3_3"></div></div>
+      <div class="qrow"><div class="qlbl">⑤ P = 3IP²R =</div><div class="qwrap"><input type="text" id="i3_4" placeholder="W"><span class="qic" id="ic3_4"></span></div><div class="qh" id="ht3_4"></div></div>
+      <div class="qrow"><div class="qlbl">⑥ PF =</div><div class="qwrap"><input type="text" id="i3_5" placeholder="0.x"><span class="qic" id="ic3_5"></span></div><div class="qh" id="ht3_5"></div></div>
+      <div class="brow">
+        <button class="bck" onclick="check(3)">✓ 批改</button>
+        <button class="bsl" onclick="togSol(3)">📋 詳解</button>
+        <button class="bsh" onclick="showA(3)">👁 答案</button>
+        <button class="brs" onclick="rst(3)">↺</button>
+      </div>
+      <div class="solbox" id="sol3">
+        <div class="solt">完整解答</div>
+        <div class="sols"><div class="soln">1</div><div class="soltx a">VP=VL=220V（△接線電壓=相電壓）</div></div>
+        <div class="sols"><div class="soln">2</div><div class="soltx a">|Z|=√(36+64)=10Ω</div></div>
+        <div class="sols"><div class="soln">3</div><div class="soltx a">IP=220/10=22A</div></div>
+        <div class="sols"><div class="soln">4</div><div class="soltx a">IL=√3×22=1.732×22≈38.1A</div></div>
+        <div class="sols"><div class="soln">5</div><div class="soltx a">P=3×484×6=8712W≈8.7kW</div></div>
+        <div class="sols"><div class="soln">6</div><div class="soltx a">PF=6/10=0.6，落後</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ANS=[
+  ['504','15.83','3.17','159','424.5','583.5','317'],
+  ['503','31.6','31.6','15.9','31.6'],
+  ['220','10','22','22','11616','14520','0.8落後'],
+  ['220','10','22','38.1','8712','0.6'],
+];
+const HT=[
+  ['1/(2π√(0.005×20×10⁻⁶))≈504Hz','XL=2π×504×0.005≈15.83Ω','Qf=15.83/5≈3.17','BW=504/3.17≈159Hz','504-79.5=424.5Hz','504+79.5=583.5Hz','Qf×V=3.17×100=317V'],
+  ['1/(2π√(0.01×10⁻⁵))≈503Hz','XL=2π×503×0.01≈31.6Ω','並聯Qf=R/XL=1000/31.6≈31.6','503/31.6≈15.9Hz','Qf×I=31.6×1=31.6A'],
+  ['Y接VP=VL/√3=380/1.732=220V','√(8²+6²)=10Ω','IP=220/10=22A','Y接IL=IP=22A','3×22²×8=11616W','3×484×10=14520VA','R/|Z|=8/10=0.8落後'],
+  ['△接VP=VL=220V','√(6²+8²)=10Ω','220/10=22A','△接IL=√3×IP=38.1A','3×484×6=8712W','6/10=0.6落後'],
+];
+function norm(s){return s.trim().replace(/\s+/g,'').replace(/度/g,'°').toLowerCase();}
+function close(a,b){const n=parseFloat(a),m=parseFloat(b);if(!isNaN(n)&&!isNaN(m))return Math.abs(n-m)<=Math.abs(m)*0.05+0.5;return norm(a)===norm(b);}
+function check(pi){
+  ANS[pi].forEach((a,qi)=>{
+    const inp=document.getElementById(`i${pi}_${qi}`);
+    const ic=document.getElementById(`ic${pi}_${qi}`);
+    const ht=document.getElementById(`ht${pi}_${qi}`);
+    if(!inp||!inp.value.trim())return;
+    if(close(inp.value,a)){inp.className='ok';ic.textContent='✅';ht.className='qh ok';ht.textContent='✓ '+HT[pi][qi];}
+    else{inp.className='no';ic.textContent='❌';ht.className='qh no';ht.textContent='✗ 答：'+a+'｜'+HT[pi][qi];}
+  });upSc();
+}
+function showA(pi){
+  ANS[pi].forEach((a,qi)=>{
+    const inp=document.getElementById(`i${pi}_${qi}`);
+    if(!inp)return;
+    inp.value=a;inp.className='ok';
+    document.getElementById(`ic${pi}_${qi}`).textContent='✅';
+    const ht=document.getElementById(`ht${pi}_${qi}`);
+    ht.className='qh ok';ht.textContent=HT[pi][qi];
+  });upSc();
+}
+function rst(pi){
+  ANS[pi].forEach((a,qi)=>{
+    const inp=document.getElementById(`i${pi}_${qi}`);
+    if(!inp)return;
+    inp.value='';inp.className='';
+    document.getElementById(`ic${pi}_${qi}`).textContent='';
+    const ht=document.getElementById(`ht${pi}_${qi}`);
+    ht.className='qh';ht.textContent='';
+  });
+  document.getElementById('sol'+pi).classList.remove('open');upSc();
+}
+function togSol(pi){document.getElementById('sol'+pi).classList.toggle('open');}
+function tog(h){h.nextElementSibling.classList.toggle('open');}
+function upSc(){
+  let c=0,t=0;
+  for(let pi=0;pi<4;pi++)ANS[pi].forEach((a,qi)=>{
+    const inp=document.getElementById(`i${pi}_${qi}`);
+    if(inp&&inp.value.trim()){t++;if(inp.classList.contains('ok'))c++;}
+  });
+  document.getElementById('sc').textContent=c;
+  document.getElementById('tot').textContent=t;
+}
+function go(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  el.classList.add('on');window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
